@@ -1,0 +1,127 @@
+{
+  "overall_status": "ready_for_tubitak_computational_submission_with_explicit_caveats",
+  "audit_checks_total": 11,
+  "audit_checks_passed": 11,
+  "audit_checks_failed": 0,
+  "headline_locked_test": {
+    "variants": 46,
+    "residues": 38,
+    "balanced_accuracy_recomputed": 0.826667,
+    "macro_f1_recomputed": 0.726667,
+    "bootstrap_95ci": [
+      0.693,
+      0.922
+    ],
+    "permutation_p": 5e-05
+  },
+  "external_amenability": {
+    "source_doi": "10.1002/humu.24431",
+    "n_variants": 18,
+    "n_amenable": 15,
+    "n_not_producible": 3,
+    "excluded_untested_variant": "p.N216D",
+    "best_independent_feature": "conformational_displacement",
+    "auroc": 0.844,
+    "bootstrap_95ci": [
+      0.6,
+      1.0
+    ],
+    "exact_one_sided_p": 0.0368,
+    "n_exact_permutations": 816,
+    "claim_boundary": "Predicts experimental-platform amenability; does not establish compound-specific or clinical response."
+  },
+  "locked_candidates": [
+    {
+      "variant": "p.D12H",
+      "mechanism_prediction": "catalysis",
+      "confidence": 0.7648
+    },
+    {
+      "variant": "p.I220V",
+      "mechanism_prediction": "catalysis",
+      "confidence": 0.6931
+    }
+  ],
+  "checks": [
+    {
+      "check_id": "verified_source_grain",
+      "status": "pass",
+      "severity_if_failed": "critical",
+      "evidence": "41 rows / 41 unique variants"
+    },
+    {
+      "check_id": "verified_row_traceability",
+      "status": "pass",
+      "severity_if_failed": "critical",
+      "evidence": "Every verified row has DOI and Table 1 provenance"
+    },
+    {
+      "check_id": "extension_source_grain",
+      "status": "pass",
+      "severity_if_failed": "critical",
+      "evidence": "101 rows / 101 unique Figure 5A variants"
+    },
+    {
+      "check_id": "residue_leakage_barrier",
+      "status": "pass",
+      "severity_if_failed": "critical",
+      "evidence": "31 training and 38 test residues are disjoint"
+    },
+    {
+      "check_id": "locked_balanced_accuracy_recomputed",
+      "status": "pass",
+      "severity_if_failed": "critical",
+      "evidence": "Recomputed 0.826667; summary 0.827"
+    },
+    {
+      "check_id": "locked_macro_f1_recomputed",
+      "status": "pass",
+      "severity_if_failed": "critical",
+      "evidence": "Recomputed 0.726667; summary 0.727"
+    },
+    {
+      "check_id": "locked_candidate_identity",
+      "status": "pass",
+      "severity_if_failed": "critical",
+      "evidence": "Exactly p.D12H and p.I220V, both catalysis hypotheses"
+    },
+    {
+      "check_id": "amenability_endpoint_boundary",
+      "status": "pass",
+      "severity_if_failed": "critical",
+      "evidence": "Endpoint explicitly excludes compound-specific/clinical response"
+    },
+    {
+      "check_id": "cellular_rescue_underpower_disclosed",
+      "status": "pass",
+      "severity_if_failed": "critical",
+      "evidence": "Four-variant cellular audit is marked underpowered"
+    },
+    {
+      "check_id": "negative_ablation_retained",
+      "status": "pass",
+      "severity_if_failed": "critical",
+      "evidence": "Mutation-aware terms were not promoted after a negative result"
+    },
+    {
+      "check_id": "external_md_negative_control_retained",
+      "status": "pass",
+      "severity_if_failed": "medium",
+      "evidence": "External-MD mechanism transfer BA=0.115"
+    }
+  ],
+  "unavoidable_noncomputational_limits": [
+    {
+      "limitation": "Mechanism labels share a structural-literature framework",
+      "why_unavoidable_computationally": "No sufficiently large independent wet-lab mechanism panel was found."
+    },
+    {
+      "limitation": "Compound-specific rescue validation has n=4 variants",
+      "why_unavoidable_computationally": "Additional compound-by-variant measurements require experiments."
+    },
+    {
+      "limitation": "Prospective candidates lack experimental mechanism assays",
+      "why_unavoidable_computationally": "The remaining confirmation is biochemical/cellular validation."
+    }
+  ]
+}

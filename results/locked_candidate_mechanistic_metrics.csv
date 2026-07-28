@@ -1,0 +1,3 @@
+variant,position,wt,mut,mg_min_distance_A,g16_min_distance_A,local_contact_count,betweenness,betweenness_percentile,closeness,closeness_percentile,anm_relative_mobility,mobility_percentile,nearest_catalytic_residue,network_steps_to_catalytic,grantham,charge_delta,volume_delta
+p.D12H,12,D,H,1.843,9.473,13,0.034121381158097125,0.9318181818181818,0.13819742489270387,0.5289256198347108,0.24092527176044642,0.05785123966942149,15,1,231.71,2.0,42.1
+p.I220V,220,I,V,3.893,13.847,12,0.017821300755476846,0.8202479338842975,0.1346153846153846,0.4669421487603306,0.3679842474098597,0.1652892561983471,217,1,130.94,0.0,-26.7

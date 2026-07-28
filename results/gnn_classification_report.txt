@@ -1,0 +1,14 @@
+Graf Sinir Agi (GCN) Modeli Raporu
+Toplam Varyant Sayisi: 26
+
+                   precision    recall  f1-score   support
+
+     folding-core       0.83      0.91      0.87        11
+      cap-folding       0.70      0.70      0.70        10
+     dimerization       0.00      0.00      0.00         2
+activator-binding       0.00      0.00      0.00         2
+        catalysis       0.00      0.00      0.00         1
+
+         accuracy                           0.65        26
+        macro avg       0.31      0.32      0.31        26
+     weighted avg       0.62      0.65      0.64        26

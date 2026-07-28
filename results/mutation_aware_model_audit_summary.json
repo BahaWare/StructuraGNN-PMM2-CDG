@@ -1,0 +1,11 @@
+{
+  "structure_only_logo_ba": 0.887,
+  "best_mutation_aware_logo_ba": 0.887,
+  "mutation_features_improved_logo": false,
+  "forest_size_stability_ensemble_logo_ba": 0.887,
+  "forest_size_stability_ensemble_macro_f1": 0.887,
+  "repeated_group_cv_mean": 0.829,
+  "repeated_group_cv_sd": 0.074,
+  "selection_status": "post_selection_stability_ensemble",
+  "decision": "Retain structural model; mutation-aware terms are candidate-level explanations, not performance-improving classifiers."
+}

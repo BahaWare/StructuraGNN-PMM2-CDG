@@ -1,0 +1,7 @@
+Toplam varyant: 29
+Siddet dagilimi: {'severe': 8, 'moderate': 19, 'mild': 2}
+Bolge (provisional) dagilimi: {'cap': 12, 'core': 17}
+Mekanizma (kismi/uzman) dagilimi: {'catalysis/severe': 1, 'dimerization': 3, 'TBD': 4, 'core-folding': 12, 'activator/other': 3, 'cap-folding': 6}
+
+NOT: 'mechanism_expert_partial' yalnizca literaturde acik olan varyantlar icin
+dolduruldu. Tam 93-varyant ground-truth Briso-Montiano 2021 ekinden tamamlanacak.

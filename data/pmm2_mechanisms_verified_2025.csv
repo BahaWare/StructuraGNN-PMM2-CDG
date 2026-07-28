@@ -1,0 +1,42 @@
+variant,wt_aa,position,mut_aa,mechanism_expert,mechanism_raw,domain,evidence_level,source_doi,source_table,source_pmc
+p.C9Y,C,9,Y,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.T18S,T,18,S,catalysis,Catalysis,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.R21G,R,21,G,catalysis,Catalysis,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.L32R,L,32,R,catalysis,Catalysis,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.V44A,V,44,A,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.D65Y,D,65,Y,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.N101K,N,101,K,dimerization,Dimerization,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.L104V,L,104,V,dimerization,Dimerization,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.A108V,A,108,V,dimerization,Dimerization,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.P113L,P,113,L,dimerization,Dimerization,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.F119L,F,119,L,dimerization,Dimerization,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.I120T,I,120,T,dimerization,Dimerization,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.R123Q,R,123,Q,activator-binding,Activator binding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.V129L,V,129,L,cap-folding,Folding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.V129M,V,129,M,cap-folding,Folding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.P131A,P,131,A,cap-folding,Folding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.I132F,I,132,F,cap-folding,Folding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.I132T,I,132,T,cap-folding,Folding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.E139K,E,139,K,uncertain,Uncertain,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.R141H,R,141,H,activator-binding,Activator binding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.F144L,F,144,L,cap-folding,Folding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.D148N,D,148,N,cap-folding,Folding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.I153T,I,153,T,cap-folding,Folding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.F157S,F,157,S,cap-folding,Folding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.R162W,R,162,W,uncertain,Uncertain,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.F183S,F,183,S,linker-2,Linker-2,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.G186R,G,186,R,linker-2,Linker-2,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.D188G,D,188,G,linker-2,Linker-2,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.F207S,F,207,S,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.G208A,G,208,A,catalysis,Catalysis,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.N216I,N,216,I,catalysis,Catalysis,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.D223N,D,223,N,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.D223E,D,223,E,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.T226S,T,226,S,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.G228C,G,228,C,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.V231M,V,231,M,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.T237R,T,237,R,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.T237M,T,237,M,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.R238P,R,238,P,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.R239W,R,239,W,uncertain,Uncertain,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452
+p.C241S,C,241,S,uncertain,Uncertain,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452

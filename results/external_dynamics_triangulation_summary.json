@@ -1,0 +1,24 @@
+{
+  "source": "Islam et al. Dynamicasome 2025",
+  "source_doi": "10.1038/s42003-025-08334-y",
+  "source_repository_doi": "10.6084/m9.figshare.29132102",
+  "deposited_rows": 1454,
+  "unique_variants_after_exact_deduplication": 1453,
+  "duplicate_variant": "p.A108E",
+  "feature_missing_cells": 0,
+  "training_coverage": "35/35",
+  "locked_test_coverage": "45/46",
+  "locked_test_missing_variant": [
+    "p.V43M"
+  ],
+  "prespecified_model": "class-balanced multinomial logistic regression, C=1",
+  "balanced_accuracy": 0.115,
+  "macro_f1": 0.122,
+  "label_permutation_p": 0.8808,
+  "candidate_source_labels": {
+    "p.D12H": "Unknown",
+    "p.I220V": "Unknown"
+  },
+  "interpretation": "Published global 10-ns MD summaries do not reproduce the five local mechanism classes on unseen residues. This is an orthogonal negative control, not evidence against their pathogenicity utility.",
+  "claim_boundary": "Dynamicasome predicts pathogenicity; this secondary audit tests mechanism-class transfer only and must not be presented as an independent wet-lab validation."
+}

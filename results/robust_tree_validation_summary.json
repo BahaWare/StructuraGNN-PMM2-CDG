@@ -1,0 +1,18 @@
+{
+  "model": "constrained_balanced_random_forest",
+  "selection_status": "post_selection_internal_validation",
+  "n_variants": 35,
+  "n_residues": 31,
+  "n_classes": 5,
+  "logo_balanced_accuracy": 0.82,
+  "logo_balanced_accuracy_95ci": [
+    0.645,
+    0.967
+  ],
+  "logo_macro_f1": 0.836,
+  "repeated_group_cv_mean": 0.821,
+  "repeated_group_cv_sd": 0.07,
+  "post_selection_permutation_observed": 0.81,
+  "post_selection_permutation_p": 0.005,
+  "claim_boundary": "Model family was chosen after exploratory benchmarking; future locked replication is required."
+}

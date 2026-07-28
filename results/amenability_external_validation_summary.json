@@ -1,0 +1,16 @@
+{
+  "source_doi": "10.1002/humu.24431",
+  "n_variants": 18,
+  "n_amenable": 15,
+  "n_not_producible": 3,
+  "excluded_untested_variant": "p.N216D",
+  "best_independent_feature": "conformational_displacement",
+  "auroc": 0.844,
+  "bootstrap_95ci": [
+    0.6,
+    1.0
+  ],
+  "exact_one_sided_p": 0.0368,
+  "n_exact_permutations": 816,
+  "claim_boundary": "Predicts experimental-platform amenability; does not establish compound-specific or clinical response."
+}

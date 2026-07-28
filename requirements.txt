@@ -1,0 +1,33 @@
+# PMM2-CDG StructuraGNN Projesi - Python gereksinimleri
+# TÜBİTAK 2204-A / ISEF / EUCYS
+
+# --- Çekirdek Biyoinformatik ---
+biopython>=1.80
+freesasa>=2.2
+
+# --- Veri İşleme ---
+pandas>=1.5
+numpy>=1.23
+scipy>=1.10
+
+# --- Makine Öğrenmesi ---
+scikit-learn>=1.2
+
+# --- Tarihsel GCN hattı (yalnız --profile full için) ---
+# Nihai bilimsel sonuç PyTorch/GCN'ye dayanmaz.
+torch>=2.0.0
+
+# --- Görselleştirme ---
+matplotlib>=3.6
+seaborn>=0.12
+networkx>=3.0
+
+# --- Çevre Simülasyonu (opsiyonel adım 03) ---
+# openmm>=8.0  -> conda install -c conda-forge openmm   veya   conda install -c openmm openmm
+# Not: openmm pip ile düzgün kurulmayabilir, conda önerilir.
+
+# --- Docking (opsiyonel adım 04) ---
+#   FoldX (harici, akademik lisans)   https://foldxsuite.crg.eu/
+#   DSSP:                             apt-get install dssp   veya   conda install -c salilab dssp
+#   AutoDock Vina + Meeko:            pip install vina meeko
+#   ThermoMPNN:                       github.com/Kuhlman-Lab/ThermoMPNN

@@ -1,0 +1,8 @@
+{
+  "direct_logo_balanced_accuracy": 0.82,
+  "hierarchical_logo_balanced_accuracy": 0.68,
+  "direct_macro_f1": 0.836,
+  "hierarchical_macro_f1": 0.675,
+  "hierarchical_status": "rejected_no_improvement",
+  "decision": "Retain direct constrained random forest."
+}

@@ -1,0 +1,25 @@
+{
+  "source": "Briso-Montiano et al. 2022 Figure 5A",
+  "source_doi": "10.1002/jimd.12461",
+  "figure_variants_total": 101,
+  "figure_labelled": 93,
+  "figure_uncertain": 8,
+  "locked_test_variants": 46,
+  "locked_test_residues": 38,
+  "classes": [
+    "cap-folding",
+    "catalysis",
+    "dimerization",
+    "folding-core",
+    "linker-2"
+  ],
+  "balanced_accuracy": 0.827,
+  "balanced_accuracy_95ci": [
+    0.693,
+    0.922
+  ],
+  "macro_f1": 0.727,
+  "label_permutation_p": 5e-05,
+  "independence_scope": "Unseen variants and residues; shared structural labeling framework, not independent experiments.",
+  "model_locked": "forest-size probability ensemble [50,100,200,400,800], unchanged from prospective panel"
+}

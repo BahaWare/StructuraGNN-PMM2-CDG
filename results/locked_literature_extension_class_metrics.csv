@@ -1,0 +1,6 @@
+mechanism_expert,n,residues,recall,mean_confidence
+cap-folding,6,5,0.8333333333333334,0.6167118487415363
+catalysis,6,4,1.0,0.704855136445118
+dimerization,3,2,1.0,0.860819705988456
+folding-core,26,22,0.5,0.5902231924074542
+linker-2,5,5,0.8,0.7310060467310467

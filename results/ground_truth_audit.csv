@@ -1,0 +1,6 @@
+mechanism,labelled_variants,unique_residues,status,sources_present,placeholder_references
+activator-binding,2,1,insufficient_support,2,0
+cap-folding,10,9,evaluable,10,3
+catalysis,1,1,insufficient_support,1,0
+dimerization,2,2,insufficient_support,2,0
+folding-core,11,10,evaluable,11,2

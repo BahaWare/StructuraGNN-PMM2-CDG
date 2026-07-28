@@ -1,0 +1,23 @@
+{
+  "labelled_variants": 26,
+  "unique_labelled_residues": 23,
+  "evaluable_classes": [
+    "cap-folding",
+    "folding-core"
+  ],
+  "unsupported_classes": [
+    "activator-binding",
+    "catalysis",
+    "dimerization"
+  ],
+  "best_feature_set": "structure_only",
+  "best_balanced_accuracy": 1.0,
+  "best_balanced_accuracy_95ci": [
+    1.0,
+    1.0
+  ],
+  "validation_unit": "residue position",
+  "claim_scope": "binary discrimination among adequately supported classes only",
+  "provenance_status": "not_independently_verified",
+  "sharing_status": "needs_revision"
+}

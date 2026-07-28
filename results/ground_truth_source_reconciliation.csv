@@ -1,0 +1,22 @@
+variant,wt_aa,position,mut_aa,mechanism_expert_verified,mechanism_raw,domain,evidence_level,source_doi,source_table,source_pmc,mechanism_expert_legacy,source_ref,agreement
+p.C9Y,C,9,Y,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,folding-core,Briso-Montiano2021;CysStudy2023,True
+p.V44A,V,44,A,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,folding-core,Briso-Montiano2021;Vega2011,True
+p.D65Y,D,65,Y,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,folding-core,Briso-Montiano2021;Yuste-Checa2017,True
+p.P113L,P,113,L,dimerization,Dimerization,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,cap-folding,Briso-Montiano2021;Andreotti2015,False
+p.F119L,F,119,L,dimerization,Dimerization,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,dimerization,Briso-Montiano2021;Segovia-Falquina2022,True
+p.I120T,I,120,T,dimerization,Dimerization,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,dimerization,Briso-Montiano2021;Segovia-Falquina2022,True
+p.R123Q,R,123,Q,activator-binding,Activator binding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,cap-folding,Briso-Montiano2021;Vega2011,False
+p.I132T,I,132,T,cap-folding,Folding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,cap-folding,Briso-Montiano2021;VS2020,True
+p.E139K,E,139,K,uncertain,Uncertain,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,cap-folding,Briso-Montiano2021;Vega2011,False
+p.R141H,R,141,H,activator-binding,Activator binding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,catalysis,Briso-Montiano2021;Matthijs1998,False
+p.I153T,I,153,T,cap-folding,Folding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,cap-folding,Briso-Montiano2021;Vega2011,True
+p.F157S,F,157,S,cap-folding,Folding,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,cap-folding,Briso-Montiano2021;Andreotti2015,True
+p.R162W,R,162,W,uncertain,Uncertain,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,cap-folding,Briso-Montiano2021;Vega2011,False
+p.F183S,F,183,S,linker-2,Linker-2,cap,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,cap-folding,Briso-Montiano2021;VS2020,False
+p.N216I,N,216,I,catalysis,Catalysis,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,activator-binding,Briso-Montiano2021;Vega2011,False
+p.T226S,T,226,S,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,folding-core,Briso-Montiano2021;Segovia-Falquina2022,True
+p.G228C,G,228,C,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,folding-core,Briso-Montiano2021;Vega2011,True
+p.V231M,V,231,M,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,folding-core,Briso-Montiano2021;Segovia-Falquina2022,True
+p.T237M,T,237,M,folding-core,Folding,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,folding-core,Briso-Montiano2021,True
+p.R239W,R,239,W,uncertain,Uncertain,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,folding-core,Briso-Montiano2021;Vega2011,False
+p.C241S,C,241,S,uncertain,Uncertain,core,traceable_secondary_structural_review,10.1186/s13023-025-03669-5,Table 1,PMC12042452,folding-core,Briso-Montiano2021;CysStudy2023,False

@@ -1,0 +1,12 @@
+{
+  "candidates": [
+    "p.D12H",
+    "p.I220V"
+  ],
+  "structure": "PDB 7O1B chain A",
+  "contact_cutoff_A": 4.5,
+  "network_CA_cutoff_A": 8.0,
+  "anm_cutoff_A": 13.0,
+  "anm_modes": 20,
+  "claim_boundary": "Mechanistic structural support, not experimental proof."
+}

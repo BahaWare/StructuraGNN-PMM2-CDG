@@ -1,0 +1,64 @@
+# StructuraGNN PMM2-CDG — .gitignore
+
+# Sanal ortam
+venv/
+.venv/
+env/
+
+# Python önbellek
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# PyTorch model ağırlıkları (büyük ikili — Git LFS kullan gerekirse)
+models/*.pt
+models/*.pth
+
+# PDB yapıları (otomatik indiriliyor, repo şişirir)
+structures/*.pdb
+structures/*.dcd
+structures/*.pdbqt
+structures/minimized_*.pdb
+
+# Üretilen PNG / HTML (kaynak değil çıktı; CI ile üretilir)
+results/*.png
+results/*.html
+
+# Büyük ZIP paketleri
+results/*.zip
+data/*.zip
+
+# macOS çöpleri (Dynamicasome zip içinden gelen)
+__MACOSX/
+.DS_Store
+
+# Gizli / ortam
+.env
+*.key
+secrets.py
+
+# IDE / editör
+.vscode/
+.idea/
+*.sublime-*
+
+# OS
+Thumbs.db
+
+# Jupyter geçici
+.ipynb_checkpoints/
+
+# Log
+*.log
+
+# Temp
+tmp/
+
+# Yarışma / harici klasörler (proje reposuna ait değil)
+competition/
+academic-research-lab/

@@ -1,0 +1,98 @@
+variant,position,mechanism_expert,pc_amenable_expert,source_ref
+p.M1V,1,,,Briso-Montiano2021_Table? / digerleri
+p.C9F,9,,,Briso-Montiano2021_Table? / digerleri
+p.C9Y,9,folding-core,yes,Briso-Montiano2021;CysStudy2023
+p.D12H,12,,,Briso-Montiano2021_Table? / digerleri
+p.G15R,15,,,Briso-Montiano2021_Table? / digerleri
+p.G15A,15,,,Briso-Montiano2021_Table? / digerleri
+p.T18S,18,,,Briso-Montiano2021_Table? / digerleri
+p.T18A,18,,,Briso-Montiano2021_Table? / digerleri
+p.R21G,21,,,Briso-Montiano2021_Table? / digerleri
+p.F31L,31,,,Briso-Montiano2021_Table? / digerleri
+p.L32V,32,,,Briso-Montiano2021_Table? / digerleri
+p.L32R,32,,,Briso-Montiano2021_Table? / digerleri
+p.V43M,43,,,Briso-Montiano2021_Table? / digerleri
+p.V44I,44,,,Briso-Montiano2021_Table? / digerleri
+p.V44A,44,folding-core,yes,Briso-Montiano2021;Vega2011
+p.V52G,52,,,Briso-Montiano2021_Table? / digerleri
+p.V60L,60,,,Briso-Montiano2021_Table? / digerleri
+p.D65N,65,,,Briso-Montiano2021_Table? / digerleri
+p.D65G,65,folding-core,yes,Briso-Montiano2021;Segovia-Falquina2022
+p.D65Y,65,folding-core,yes,Briso-Montiano2021;Yuste-Checa2017
+p.P69L,69,,,Briso-Montiano2021_Table? / digerleri
+p.P69S,69,folding-core,yes,Briso-Montiano2021;Vega2011
+p.N101K,101,,,Briso-Montiano2021_Table? / digerleri
+p.L104V,104,,,Briso-Montiano2021_Table? / digerleri
+p.Y106C,106,,,Briso-Montiano2021_Table? / digerleri
+p.Y106F,106,,,Briso-Montiano2021_Table? / digerleri
+p.A108V,108,,,Briso-Montiano2021_Table? / digerleri
+p.P113T,113,,,Briso-Montiano2021_Table? / digerleri
+p.P113L,113,cap-folding,yes,Briso-Montiano2021;Andreotti2015
+p.G117R,117,cap-folding,yes,Briso-Montiano2021;Andreotti2015
+p.F119S,119,,,Briso-Montiano2021_Table? / digerleri
+p.F119L,119,dimerization,yes,Briso-Montiano2021;Segovia-Falquina2022
+p.I120M,120,,,Briso-Montiano2021_Table? / digerleri
+p.I120T,120,dimerization,yes,Briso-Montiano2021;Segovia-Falquina2022
+p.R123Q,123,cap-folding,yes,Briso-Montiano2021;Vega2011
+p.V129L,129,,,Briso-Montiano2021_Table? / digerleri
+p.V129A,129,,,Briso-Montiano2021_Table? / digerleri
+p.V129M,129,,,Briso-Montiano2021_Table? / digerleri
+p.P131L,131,,,Briso-Montiano2021_Table? / digerleri
+p.P131A,131,,,Briso-Montiano2021_Table? / digerleri
+p.I132N,132,cap-folding,yes,Briso-Montiano2021;VS2020
+p.I132F,132,,,Briso-Montiano2021_Table? / digerleri
+p.I132T,132,cap-folding,yes,Briso-Montiano2021;VS2020
+p.E139K,139,cap-folding,yes,Briso-Montiano2021;Vega2011
+p.R141H,141,catalysis,no,Briso-Montiano2021;Matthijs1998
+p.F144C,144,,,Briso-Montiano2021_Table? / digerleri
+p.F144L,144,,,Briso-Montiano2021_Table? / digerleri
+p.D148Y,148,,,Briso-Montiano2021_Table? / digerleri
+p.D148N,148,,,Briso-Montiano2021_Table? / digerleri
+p.I153K,153,,,Briso-Montiano2021_Table? / digerleri
+p.I153M,153,,,Briso-Montiano2021_Table? / digerleri
+p.I153V,153,,,Briso-Montiano2021_Table? / digerleri
+p.I153T,153,cap-folding,yes,Briso-Montiano2021;Vega2011
+p.F157C,157,,,Briso-Montiano2021_Table? / digerleri
+p.F157S,157,cap-folding,yes,Briso-Montiano2021;Andreotti2015
+p.R162P,162,,,Briso-Montiano2021_Table? / digerleri
+p.R162W,162,cap-folding,yes,Briso-Montiano2021;Vega2011
+p.G176V,176,,,Briso-Montiano2021_Table? / digerleri
+p.Q177H,177,,,Briso-Montiano2021_Table? / digerleri
+p.F183L,183,,,Briso-Montiano2021_Table? / digerleri
+p.F183S,183,cap-folding,yes,Briso-Montiano2021;VS2020
+p.D185G,185,,,Briso-Montiano2021_Table? / digerleri
+p.G186R,186,,,Briso-Montiano2021_Table? / digerleri
+p.D188E,188,,,Briso-Montiano2021_Table? / digerleri
+p.D188Y,188,,,Briso-Montiano2021_Table? / digerleri
+p.D188G,188,,,Briso-Montiano2021_Table? / digerleri
+p.C192S,192,,,Briso-Montiano2021_Table? / digerleri
+p.L193V,193,,,Briso-Montiano2021_Table? / digerleri
+p.H195R,195,,,Briso-Montiano2021_Table? / digerleri
+p.F206L,206,,,Briso-Montiano2021_Table? / digerleri
+p.F207S,207,,,Briso-Montiano2021_Table? / digerleri
+p.G208A,208,,,Briso-Montiano2021_Table? / digerleri
+p.G214R,214,,,Briso-Montiano2021_Table? / digerleri
+p.G214S,214,,,Briso-Montiano2021_Table? / digerleri
+p.N216D,216,activator-binding,yes,Briso-Montiano2021;Segovia-Falquina2022
+p.N216I,216,activator-binding,yes,Briso-Montiano2021;Vega2011
+p.H218D,218,,,Briso-Montiano2021_Table? / digerleri
+p.I220V,220,,,Briso-Montiano2021_Table? / digerleri
+p.D223E,223,,,Briso-Montiano2021_Table? / digerleri
+p.D223N,223,,,Briso-Montiano2021_Table? / digerleri
+p.T226I,226,,,Briso-Montiano2021_Table? / digerleri
+p.T226S,226,folding-core,yes,Briso-Montiano2021;Segovia-Falquina2022
+p.G228S,228,,,Briso-Montiano2021_Table? / digerleri
+p.G228R,228,,,Briso-Montiano2021_Table? / digerleri
+p.G228C,228,folding-core,yes,Briso-Montiano2021;Vega2011
+p.V231L,231,,,Briso-Montiano2021_Table? / digerleri
+p.V231M,231,folding-core,yes,Briso-Montiano2021;Segovia-Falquina2022
+p.T237M,237,folding-core,yes,Briso-Montiano2021
+p.T237R,237,,,Briso-Montiano2021_Table? / digerleri
+p.R238P,238,,,Briso-Montiano2021_Table? / digerleri
+p.R239S,239,,,Briso-Montiano2021_Table? / digerleri
+p.R239T,239,,,Briso-Montiano2021_Table? / digerleri
+p.R239W,239,folding-core,yes,Briso-Montiano2021;Vega2011
+p.C241R,241,,,Briso-Montiano2021_Table? / digerleri
+p.C241W,241,,,Briso-Montiano2021_Table? / digerleri
+p.C241S,241,folding-core,yes,Briso-Montiano2021;CysStudy2023
+p.L243P,243,,,Briso-Montiano2021_Table? / digerleri

@@ -1,0 +1,6 @@
+mechanism_expert,n,direct_recall,hierarchical_recall
+cap-folding,9,1.0,1.0
+catalysis,5,0.6,0.4
+dimerization,6,1.0,1.0
+folding-core,12,0.8333333333333334,0.6666666666666666
+linker-2,3,0.6666666666666666,0.3333333333333333

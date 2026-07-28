@@ -1,0 +1,21 @@
+variant,intervention,concentration_uM,baseline_activity_pct_wt,baseline_sd,treated_activity_pct_wt,treated_sd,absolute_gain_pct_wt,relative_gain,reported_significance,assay,source,source_doi,source_table,source_page
+p.D65Y,compound_IV,0.1,27.9,1.8,38.6,8.1,10.7,0.383513,p<0.05,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.D65Y,compound_VI,20.0,27.9,1.8,58.0,17.4,30.1,1.078853,p<0.01,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.D65Y,compound_VII,20.0,27.9,1.8,41.1,12.1,13.2,0.473118,p<0.01,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.D65Y,compound_VIII,2.0,27.9,1.8,36.8,5.0,8.9,0.318996,p<0.001,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.D65Y,compound_VIII,10.0,27.9,1.8,27.9,4.2,0.0,0.0,ns,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.P113L,compound_IV,0.1,19.0,8.0,24.9,1.3,5.9,0.310526,p<0.001,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.P113L,compound_VI,20.0,19.0,8.0,21.3,6.3,2.3,0.121053,ns,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.P113L,compound_VII,20.0,19.0,8.0,29.8,6.5,10.8,0.568421,p<0.01,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.P113L,compound_VIII,2.0,19.0,8.0,32.5,12.2,13.5,0.710526,p<0.05,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.P113L,compound_VIII,10.0,19.0,8.0,28.9,4.9,9.9,0.521053,p<0.001,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.R162W,compound_IV,0.1,13.3,2.8,17.4,2.8,4.1,0.308271,p<0.01,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.R162W,compound_VI,20.0,13.3,2.8,18.5,3.9,5.2,0.390977,p<0.05,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.R162W,compound_VII,20.0,13.3,2.8,18.6,2.2,5.3,0.398496,p<0.01,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.R162W,compound_VIII,2.0,13.3,2.8,16.2,0.8,2.9,0.218045,p<0.05,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.R162W,compound_VIII,10.0,13.3,2.8,19.1,3.0,5.8,0.43609,p<0.01,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.T237M,compound_IV,0.1,53.4,8.6,67.4,6.8,14.0,0.262172,p<0.01,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.T237M,compound_VI,20.0,53.4,8.6,79.2,16.9,25.8,0.483146,p<0.01,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.T237M,compound_VII,20.0,53.4,8.6,75.0,16.4,21.6,0.404494,p<0.01,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.T237M,compound_VIII,2.0,53.4,8.6,69.9,8.0,16.5,0.308989,p<0.01,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166
+p.T237M,compound_VIII,10.0,53.4,8.6,83.8,12.3,30.4,0.569288,p<0.05,patient-derived fibroblast cellular model,Yuste-Checa et al. 2017 Table 4,10.1002/humu.23138,Table 4,166

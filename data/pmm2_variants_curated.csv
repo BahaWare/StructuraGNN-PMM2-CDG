@@ -1,0 +1,30 @@
+variant,wt_aa,position,mut_aa,clinical_significance,experimental_note,severity,region_provisional,mechanism_expert_partial,source
+p.R141H,R,141,H,Pathogenic,functional null (no homozygote viable),severe,cap,catalysis/severe,Matthijs1998;Kjaergaard1998
+p.F119L,F,119,L,Pathogenic,partial dimer dissociation,moderate,cap,dimerization,Segovia-Falquina2022
+p.E139K,E,139,K,Pathogenic,reduced activity,moderate,cap,TBD,Vega2011
+p.D65Y,D,65,Y,Pathogenic,destabilizing (VS study target),moderate,core,core-folding,Yuste-Checa2017;VS2020
+p.D65G,D,65,G,Pathogenic,no expression detected,severe,core,core-folding,Segovia-Falquina2022
+p.I120T,I,120,T,Pathogenic,no expression detected; dimerization-region variant,severe,cap,dimerization,Segovia-Falquina2022
+p.T237K,T,237,K,Pathogenic,no expression detected,severe,core,core-folding,Segovia-Falquina2022
+p.T237M,T,237,M,Pathogenic,structure solved (7O58/7O5Z); Spanish common,moderate,core,core-folding,Briso-Montiano2021
+p.T226S,T,226,S,Pathogenic,aggregates,severe,core,core-folding,Segovia-Falquina2022
+p.V231M,V,231,M,Pathogenic,aggregates,severe,core,core-folding,Segovia-Falquina2022
+p.E93A,E,93,A,Pathogenic,partial dissociation,moderate,core,dimerization,Segovia-Falquina2022
+p.N216D,N,216,D,Pathogenic,NO thermal destabilization (outlier),mild,core,activator/other,Segovia-Falquina2022
+p.N216I,N,216,I,Pathogenic,reduced activity,moderate,core,activator/other,Vega2011
+p.C9Y,C,9,Y,Pathogenic,"aggregation, oxidative-stress sensitive",severe,core,core-folding,CysStudy2023
+p.C241S,C,241,S,Pathogenic,"aggregation, oxidative-stress sensitive",severe,core,core-folding,CysStudy2023
+p.I132N,I,132,N,Pathogenic,deleterious/destabilizing (VS study),moderate,cap,TBD,VS2020
+p.I132T,I,132,T,Pathogenic,deleterious/destabilizing (VS study),moderate,cap,TBD,VS2020
+p.F183S,F,183,S,Pathogenic,deleterious/destabilizing (VS study),moderate,core,cap-folding,VS2020
+p.P113L,P,113,L,Pathogenic,reduced stability,moderate,cap,cap-folding,Andreotti2015
+p.R123Q,R,123,Q,Pathogenic,reduced activity,moderate,cap,TBD,Vega2011
+p.R162W,R,162,W,Pathogenic,reduced activity,moderate,cap,cap-folding,Vega2011
+p.F157S,F,157,S,Pathogenic,destabilizing,moderate,cap,cap-folding,Andreotti2015
+p.G228C,G,228,C,Pathogenic,reduced activity,moderate,core,core-folding,Vega2011
+p.I153T,I,153,T,Pathogenic,reduced activity,moderate,cap,cap-folding,Vega2011
+p.R239W,R,239,W,Pathogenic,reduced activity,moderate,core,core-folding,Vega2011
+p.D217V,D,217,V,Pathogenic,reduced activity,moderate,core,activator/other,Andreotti2015
+p.P69S,P,69,S,Pathogenic,reduced activity,moderate,core,core-folding,Vega2011
+p.G117R,G,117,R,Pathogenic,reduced activity,moderate,cap,cap-folding,Andreotti2015
+p.V44A,V,44,A,Pathogenic,reduced activity,mild,core,core-folding,Vega2011

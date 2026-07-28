@@ -1,0 +1,27 @@
+{
+  "source": "Oliveira et al. 2025 Table 1",
+  "source_doi": "10.1186/s13023-025-03669-5",
+  "n_modeled": 35,
+  "unique_residues": 31,
+  "eligible_classes": [
+    "cap-folding",
+    "catalysis",
+    "dimerization",
+    "folding-core",
+    "linker-2"
+  ],
+  "excluded_low_support_classes": [
+    "activator-binding"
+  ],
+  "best_model": "svm_rbf",
+  "best_feature_set": "structure",
+  "balanced_accuracy": 0.668,
+  "balanced_accuracy_95ci": [
+    0.48,
+    0.833
+  ],
+  "macro_f1": 0.671,
+  "status": "share_with_caveats",
+  "prespecified_structure_logistic_balanced_accuracy": 0.653,
+  "prespecified_group_permutation_pvalue": 0.0033
+}

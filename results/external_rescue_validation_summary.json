@@ -1,0 +1,13 @@
+{
+  "source": "Yuste-Checa et al. 2017 Table 4",
+  "source_doi": "10.1002/humu.23138",
+  "n_variants": 4,
+  "n_treated_conditions": 20,
+  "endpoint": "mean relative activity gain across five reported compound-dose conditions",
+  "existing_score_spearman_rho": 0.4,
+  "existing_score_exact_p": 0.75,
+  "exploratory_multifeature_spearman_rho": 0.8,
+  "exploratory_multifeature_exact_p": 0.3333,
+  "status": "pilot_external_validation_underpowered",
+  "interpretation": "Directionally suggestive only; n=4 cannot establish predictive validity."
+}

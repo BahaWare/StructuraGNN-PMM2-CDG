@@ -1,0 +1,6 @@
+feature,auroc,bootstrap_95ci,exact_one_sided_p,n_label_permutations
+conformational_displacement,0.844,"[0.6, 1.0]",0.0368,816
+solvent_accessibility,0.678,"[0.333, 0.956]",0.1887,816
+evolutionary_conservation,0.622,"[0.322, 0.889]",0.2794,816
+distance_to_dimer_interface,0.6,"[0.0, 1.0]",0.3272,816
+interface_burial_isasa,0.5,"[0.178, 0.8]",0.5294,816

@@ -1,0 +1,7 @@
+variant,position,mechanism,rsa,conservation,isasa,grantham,displacement,rescuability,strategy,panel_role,outcome_blinded
+p.F119L,119,dimerization,0.0,0.987,49.812,205.37,0.271,0.979,Dimer-arayuzu stabilizatoru (OZGUN ODAK),high-priority hypothesis,True
+p.T226S,226,folding-core,0.025,0.89,8.708,131.94,0.161,0.83,Gomuk cekirdek stabilizatoru (allosterik PC),high-priority hypothesis,True
+p.R123Q,123,cap-folding,0.179,0.987,29.009,174.3,0.134,0.824,Kapak-domain stabilizatoru (PC),high-priority hypothesis,True
+p.F183S,183,cap-folding,0.042,0.974,13.284,540.74,0.174,0.799,Kapak-domain stabilizatoru (PC),intermediate comparator,True
+p.P69S,69,folding-core,0.0,0.684,0.0,123.86,0.076,0.794,Gomuk cekirdek stabilizatoru (allosterik PC),intermediate comparator,True
+p.R141H,141,catalysis,0.083,0.987,16.02,105.21,0.186,0.412,Kurtarilamaz olabilir (aktif bolge hasari) -> gen/mRNA tedavisi,negative control,True
