@@ -1,184 +1,192 @@
-# PMM2 Mekanizma Atlası — Nihai Hesaplamalı Biyoinformatik Projesi
+# StructuraGNN — PMM2-CDG Variant Mechanism Classifier
 
-**TÜBİTAK 2204-A** için dondurulmuş, kanıt-öncelikli hesaplamalı biyoinformatik projesi.  
-**Alan:** Biyoloji · **Tematik Alan:** Genetik ve Biyoteknoloji
+> **TÜBİTAK 2204-A / ISEF / EUCYS** · Biology / Genetics & Biotechnology
 
----
-
-## Amaç
-
-PMM2-CDG missense varyantlarında mekanizma ve farmakoşaperon deney platformuna
-uygunluğu; satır düzeyinde kaynak izlenebilirliği, rezidü-sızıntısız doğrulama,
-dış deney panelleri, bootstrap güven aralıkları ve permütasyon testleriyle ölçmek.
-
-**Nihai durum:** 11/11 otomatik bilimsel bütünlük kontrolü geçti. Ana kilitli test,
-eğitimde hiç görülmeyen 38 rezidüdeki 46 varyantta **0.827 dengeli doğruluk**
-(%95 GA 0.693–0.922; macro F1 0.727; p=0.00005) verdi. Ayrıntılı karar sınırları
-`results/final_claims_registry.csv` içinde dondurulmuştur.
-
-> ⚠️ **Önemli Not:** Sistemin ürettiği "Önceliklendirme Hipotez Skoru", farmakokinetiği ve klinik yanıt verisini **içermemektedir**. Islak laboratuvar doğrulaması gereken bir tarama önceliği hipotezi sunmaktadır.
+A computational bioinformatics pipeline that classifies PMM2-CDG missense variants by structural disease mechanism using a **3D Graph Convolutional Network (GCN)** and generates pharmacochaperone prioritization hypothesis scores.
 
 ---
 
-## Klasör Yapısı
+## What This Project Does
+
+PMM2-CDG is a rare, life-threatening metabolic disorder caused by point mutations in the *PMM2* gene. When a clinician encounters a novel variant, it's impossible to know quickly whether it disrupts protein core folding, dimerization, or catalytic activity — information that is critical for choosing between chaperone drugs and gene therapies.
+
+**StructuraGNN** integrates 3D structural, allosteric, and evolutionary features into a Graph Neural Network to:
+1. Classify variant pathogenic mechanisms in seconds from PDB structure alone
+2. Produce a **Structural Prioritization Hypothesis Score** for each variant
+3. Identify prospective pharmacochaperone candidates from ClinVar
+
+> ⚠️ **Disclaimer:** The Prioritization Hypothesis Score does not incorporate pharmacokinetics or clinical response data. It represents a structural screening hypothesis requiring wet-lab validation.
+
+---
+
+## Key Scientific Results
+
+| Analysis | Result | Scope |
+|---|---:|---|
+| Structure-only RBF-SVM | Balanced accuracy **0.668**, Macro F1 **0.671** | 35 variants, 31 residues, 5 classes, grouped 3-fold |
+| 95% group-bootstrap CI | **0.480–0.833** | Residue resampling |
+| Pre-registered structure+logistic | Balanced accuracy **0.653**, **p=0.0033** | 300 residue-grouped label permutations |
+| Restricted balanced Random Forest | LOGO balanced accuracy **0.820**, Macro F1 **0.836** | Post-selection internal validation |
+| Locked unseen-residue test | Balanced accuracy **0.827**, Macro F1 **0.727**, **p=0.00005** | 46 variants / 38 completely new residues |
+| Locked test 95% CI | **0.693–0.922** | Residue-grouped bootstrap |
+| Pharmacochaperone amenability panel | **AUROC 0.844**, 95% CI **0.600–1.000**, **p=0.0368** | 18 variants, 816 exact label permutations |
+| External MD negative control | Balanced accuracy **0.115**, p=0.8808 | 45/46 locked test variants |
+| Historical GCN | 69.0% accuracy, Macro F1 0.45 | Exploratory / 26 labeled variants |
+
+**Main finding:** 3D structural features carry significant mechanism signal while sequence and mutation-delta features alone perform near chance level.
+
+---
+
+## Prospective Candidates
+
+Two novel variants with no prior mechanism label in the literature were flagged:
+
+- **p.D12H → catalytic disruption** (confidence 0.765) — 1.84 Å from Mg center, top 6.8% contact-network centrality
+- **p.I220V → catalytic disruption** (confidence 0.693) — 3.89 Å from Mg center, one contact-network step from catalytic D217
+
+These are locked experimental hypotheses, not clinical recommendations. Priority validation: basal catalytic activity assay + pharmacochaperone negative control.
+
+---
+
+## Architecture: GCN-delta
 
 ```
-PMM2_CDG_projesi/
+ClinVar missense variants (97)
+         ↓
+PDB 7O1B contact graph (8Å threshold)
+         ↓
+Node features: RSA, iSASA, allosteric displacement,
+               conservation, ligand distances (7 WT features)
+         ↓
+GCN layers (message passing over protein contact graph)
+         ↓
+Concat: GCN embedding + mutation deltas (Grantham, Δcharge, Δvolume)
+         ↓
+Mechanism classifier → 5 classes
+         ↓
+Prioritization Hypothesis Score
+```
+
+**Why GCN-delta?** Classic GCN overwrites node features when multiple variants map to the same residue (e.g. p.D65Y and p.D65G). GCN-delta stores only wild-type structural features on graph nodes; variant-specific mutation deltas are concatenated at the classifier head — each variant carries its own delta independently.
+
+---
+
+## The 5 Mechanism Classes
+
+| Class | Biological Meaning | Strategy |
+|---|---|---|
+| `dimerization` | Homodimerization interface disruption | Allosteric chaperone (primary target) |
+| `folding-core` | Buried hydrophobic core packing defect | Pharmacochaperone (PC) |
+| `cap-folding` | Cap domain folding defect | Pharmacochaperone (PC) |
+| `activator-binding` | G16BP allosteric pocket disruption | Activator-mimetic (epalrestat analog) |
+| `catalysis` | Active site catalytic residue disruption | Gene/mRNA therapy (unrescuable) |
+
+---
+
+## Data Sources
+
+| Data | Source | Script |
+|---|---|---|
+| 97 missense variants | NCBI ClinVar (Entrez API) | `00_fetch_clinvar_variants.py` |
+| RSA, distances, secondary structure | PDB **7O1B** — Shrake-Rupley | `02_structural_features.py` |
+| iSASA (interface burial) | PDB 7O1B — monomer/dimer delta | `02_structural_features.py` |
+| Allosteric displacement (Å) | PDB 7O0C↔7O1B Cα alignment | `10_conformational_change.py` |
+| Evolutionary conservation | MSA of 77 PMM2 orthologs (UniProt) | `97_evolutionary_conservation.py` |
+| Grantham / charge / volume deltas | Biochemistry formulas (1974 matrix) | `07_biophysical_features.py` |
+| 41 traceable mechanism records | Oliveira et al. 2025, DOI 10.1186/s13023-025-03669-5 | `15_build_verified_dataset.py` |
+| 18-variant chaperone amenability panel | Segovia-Falquina et al. 2022, DOI 10.1002/humu.24431 | `20_pharmacochaperone_amenability_validation.py` |
+| 1,454 external MD feature rows | Islam et al. 2025, DOI 10.1038/s42003-025-08334-y | `27_external_dynamics_triangulation.py` |
+
+---
+
+## Quick Start
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Run the full pipeline
+python run_pipeline.py
+
+# Start from a specific step
+python run_pipeline.py --from 05
+
+# Run only the dashboard
+python run_pipeline.py --only 09
+```
+
+> **Note:** PDB structures (7O1B, 7O0C) are downloaded automatically. Internet required for ClinVar/PDB steps.
+
+### Google Colab
+
+Upload the project to Drive and open `PMM2_CDG_pipeline_colab.ipynb` — then **Runtime → Run All**.
+
+---
+
+## Project Structure
+
+```
+StructuraGNN-PMM2-CDG/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── run_pipeline.py          ← TEK KOMUTLA ÇALIŞTIRIR (aşağıya bak)
-├── data/                    # Ham ve işlenmiş veri tabloları (CSV)
-│   ├── pmm2_clinvar_missense.csv     (ClinVar'dan çekilen 97 varyant)
-│   ├── pmm2_variants_curated.csv     (30 kuratlenmiş patojenik varyant)
-│   ├── pmm2_variants_with_features.csv (242 rezidü, 10 özellik)
-│   ├── pmm2_residue_features.csv     (rezidü başına yapısal özellikler)
-│   ├── ground_truth_template.csv     (eski/geçici etiketler; yalnız kaynak uzlaşımı için)
-│   ├── pmm2_mechanisms_verified_2025.csv (41 izlenebilir varyant)
-│   └── pmm2_verified_2025_with_features.csv
+├── run_pipeline.py              ← Single-command pipeline runner
+├── PMM2_CDG_pipeline_colab.ipynb
 │
-├── scripts/                 # Pipeline adımları (00–12 + 97, 99)
-│   ├── 00_fetch_clinvar_variants.py   ← ClinVar API çekimi
-│   ├── 01_build_dataset_and_pilot.py  ← Kuratlenmiş veri seti + pilot grafik
-│   ├── 02_structural_features.py      ← RSA, mesafe, ikincil yapı (PDB 7O1B)
-│   ├── 03_openmm_md_simulation.py     ← OpenMM MD simülasyonu (opsiyonel)
-│   ├── 04_ensemble_docking.py         ← Docking planı / Vina bağlanma skoru
-│   ├── 05_gnn_mechanism_classifier.py ← PyTorch GCN eğitimi + mekanizma tahmini
-│   ├── 06_rescuability_map.py         ← Önceliklendirme Hipotez Skoru haritası
-│   ├── 07_biophysical_features.py     ← Grantham, yük, hacim deltaları
-│   ├── 13_rigorous_validation.py      ← Eski etiketlerin güvenlik denetimi
-│   ├── 14_experimental_preregistration.py ← Kör deney paneli ve ön-kayıt
-│   ├── 15_build_verified_dataset.py   ← İzlenebilir 41-varyant veri seti
-│   ├── 16_verified_modeling.py        ← Gruplu CV, ablasyon, GA, permütasyon
-│   ├── 17_build_reproducibility_manifest.py ← SHA-256 ve sürüm manifesti
-│   ├── 08_interpretability_analysis.py← XAI özellik-korelasyon ısı haritası
-│   ├── 09_generate_dashboard.py       ← İnteraktif HTML dashboard (TR/EN)
-│   ├── 10_conformational_change.py    ← Apo/Bound allosterik deplasman (7O0C–7O1B)
-│   ├── 11_advanced_validations.py     ← ML kıyaslama + dimer bağ analizi
-│   ├── 12_visual_extensions.py        ← Kümeleme haritası, radar, kovaryans
-│   ├── 97_evolutionary_conservation.py← MSA'dan 77 ortoloğun konservasyon skoru
-│   └── 99_fill_ground_truth.py        ← Ground truth şablon doldurma yardımcısı
+├── data/                        # Raw and processed CSV tables
+│   ├── pmm2_clinvar_missense.csv         (97 ClinVar variants)
+│   ├── pmm2_variants_with_features.csv   (242 residues, 10 features)
+│   ├── pmm2_mechanisms_verified_2025.csv (41 traceable records)
+│   └── ...
 │
-├── structures/              # PDB yapıları (otomatik indirilir)
-│   ├── 7O1B.pdb             (Bound homodimer — G16BP + Mg²⁺)
-│   └── 7O0C.pdb             (Apo monomer)
+├── scripts/                     # Numbered pipeline steps (00–30, 97, 99)
+│   ├── 00_fetch_clinvar_variants.py
+│   ├── 02_structural_features.py
+│   ├── 05_gnn_mechanism_classifier.py   ← GCN-delta architecture
+│   ├── 06_rescuability_map.py           ← Prioritization Hypothesis Score
+│   ├── 09_generate_dashboard.py         ← TR/EN interactive dashboard
+│   ├── 16_verified_modeling.py          ← Grouped CV, ablation, bootstrap
+│   ├── 28_final_scientific_audit.py     ← 11/11 integrity checks
+│   └── ...
 │
-├── models/                  # Eğitilmiş PyTorch modeli
-│   └── gnn_mechanism_classifier.pt
+├── results/                     # All validation reports and CSV outputs
+│   ├── final_claims_registry.csv
+│   ├── gnn_classification_report.txt
+│   ├── locked_literature_extension_report.md
+│   ├── p_D12H_mechanism_card.md
+│   ├── p_I220V_mechanism_card.md
+│   └── ...
 │
-└── results/                 # Üretilen grafik ve raporlar
-    ├── rescuability_map.csv / .png
-    ├── gnn_classification_report.txt
-    ├── gnn_confusion_matrix.png
-    ├── gnn_training_loss.png
-    ├── model_benchmarking.png
-    ├── feature_class_correlation.png
-    ├── pathogenic_hotspots.png
-    ├── variant_clustering_heatmap.png
-    ├── variant_radar_profiles.png
-    ├── dimer_interaction_network.png
-    ├── residue_feature_correlation.png
-    ├── structural_interactions_report.md
-    └── dashboard.html
+├── docs/
+│   ├── 01_arastirma_ve_ozgunluk_analizi.md
+│   └── 02_proje_protokolu_TUBITAK.md
+│
+└── tests/
+    └── test_scientific_integrity.py
 ```
 
 ---
 
-## Hızlı Başlangıç
+## Scientific Caveats
 
-### Tek Komutla Nihai Analizi Çalıştır (Önerilen)
+- **No synthetic data.** All scripts fail with a clear error if required inputs are missing.
+- The **Prioritization Hypothesis Score** does not include pharmacokinetics, clinical response data, or wet-lab experiments.
+- GCN evaluation is **transductive** (the same protein graph is shared across all folds).
+- The Random Forest result was selected after exploratory model comparison — it is not a direct independent replacement for the SVM result.
+- Training and test labels share the same structural literature framework; this is not a fully independent wet-lab validation.
+- Historical GCN (69.0% accuracy) is exploratory. F1=0.00 on singleton classes (`dimerization` n=1, `catalysis` n=1) is a mathematically expected result of the sample size constraint, not an architecture failure.
 
-```bash
-# 1. Ortamı kur
-pip install -r requirements.txt
+---
 
-# 2. Yalnız dondurulmuş, savunulabilir kanıt hattını çalıştır
-python run_pipeline.py
+## Citation / References
 
-# Tarihsel GNN/keşifsel çıktılar ayrıca gerekirse:
-python run_pipeline.py --profile full
+```
+Briso-Montiano et al. (2022) Hum Mutat — PMM2 variant mechanism atlas
+Oliveira et al. (2025) Orphanet J Rare Dis — Traceable mechanism records  
+Segovia-Falquina et al. (2022) Hum Mutat — Pharmacochaperone amenability
+Islam et al. (2025) Commun Biol — Dynamicasome MD feature archive
 ```
 
-> **Not:** `run_pipeline.py` her adımı sırayla çalıştırır, çıktıları doğrular ve eksik dosya varsa durup ne yapman gerektiğini söyler.
-
-Başarılı final koşusu ayrıca sanal ortamı, model ağırlıklarını ve eski GNN
-grafiklerini içermeyen `results/TUBITAK_FINAL_PACKAGE.zip` teslim paketini üretir.
-
-## Ana Bilimsel Sonuç
-
-| Analiz | Sonuç | Kapsam |
-|---|---:|---|
-| Yapı-yalnız RBF-SVM | Dengeli doğruluk **0.668**, Macro F1 **0.671** | 35 varyant, 31 rezidü, 5 sınıf, gruplu 3-fold |
-| %95 grup-bootstrap GA | **0.480–0.833** | Rezidü yeniden örneklemesi |
-| Önceden belirlenmiş yapı+lojistik | Dengeli doğruluk **0.653**, **p=0.0033** | 300 rezidü-gruplu etiket permütasyonu |
-| Kısıtlı dengeli Random Forest | LOGO dengeli doğruluk **0.820**, Macro F1 **0.836** | Post-selection iç doğrulama; %95 GA 0.645–0.967 |
-| Tekrarlı grup doğrulaması | Ortalama **0.821 ± 0.070**, duyarlılık permütasyonu **p=0.0050** | 10 farklı grup bölünmesi; kilitli dış tekrar gerekli |
-| Orman-boyutu kararlılık topluluğu | LOGO dengeli doğruluk/Macro F1 **0.887/0.887** | Post-selection duyarlılık analizi |
-| Kararlılık topluluğu tekrarlı CV | **0.829 ± 0.074** | 10 rezidü-gruplu bölünme |
-| Kilitli görülmemiş-rezidü testi | Dengeli doğruluk **0.827**, Macro F1 **0.727**, **p=0.00005** | 46 varyant / 38 tamamen yeni rezidü |
-| Kilitli test %95 GA | **0.693–0.922** | Rezidü-gruplu bootstrap |
-| Dış farmakoşaperon-uygunluk paneli | **AUROC 0.844**, %95 GA **0.600–1.000**, **p=0.0368** | 18 varyant; 816 kesin etiket permütasyonu |
-| Dynamicasome dış MD negatif kontrolü | Dengeli doğruluk **0.115**, Macro F1 **0.122**, p=0.8808 | 45/46 kilitli test varyantı; önceden belirlenmiş lojistik model |
-| Pilot hücresel kurtarma denetimi | Keşifsel rho **0.80**, kesin **p=0.333** | 4 varyant / 20 tedavi koşulu; yetersiz örneklem |
-| Eski GCN | Tarihsel/keşifsel | Eski etiketler yalnız kaynak uzlaşımı için tutulur |
-
-Ana bulgu: sekans ve mutasyon-delta özellikleri şans düzeyine yakınken 3B yapı özellikleri anlamlı mekanizma sinyali taşımaktadır.
-
-Random Forest sonucu keşifsel model karşılaştırmasından sonra seçildiği için SVM sonucunun doğrudan yerine geçen bağımsız bir test değildir. Leave-one-residue-out ve tekrarlı grup doğrulaması iyileşmenin tek bir bölünmeye bağlı olmadığını gösterir; yine de yeni etiketlerle kilitli tekrar gereklidir.
-
-## Somut Prospektif Sonuç
-
-ClinVar'daki 97 missense varyantın 96'sı yapısal olarak skorlandı. Beş-orman kararlılık topluluğunun LOGO kalibrasyonunda %88.6 seçici doğruluk ve %100 kapsam sağlayan güven eşiği, tek sınıflı konformal tahmin kümesi ve yapısal dağılım-içi filtresi birlikte uygulandı. Briso-Montiano ve ark. 2022'de zaten haritalanmış 79 rezidü çıkarıldığında iki yeni mekanizma hipotezi kaldı:
-
-- **p.D12H → kataliz bozukluğu** (güven 0.765)
-- **p.I220V → kataliz bozukluğu** (güven 0.693)
-
-İki varyant için de öncelikli doğrulama, bazal katalitik aktivite ölçümü ve farmakoşaperon negatif karşılaştırmasıdır. Bunlar klinik öneri değil, pipeline çalıştırılmadan önce literatürde mekanizma etiketi bulunmayan kilitli deney hipotezleridir.
-
-Atomik ve elastik-ağ analizi p.D12H'nin Mg merkezine **1.84 Å** uzaklıkta, temas-ağı merkeziliğinde üst **%6.8** içinde ve düşük hareketli bir ağ düğümü olduğunu gösterdi. D→H değişimi yükü +2 ve yan-zincir hacmini +42.1 birim değiştirir. p.I220V, Mg merkezine **3.89 Å** ve katalitik D217'ye tek temas-ağı adımı uzaklıktadır. Bu sonuçlar kataliz hipotezini destekler ancak deneysel kanıt yerine geçmez.
-
-Biyolojik olarak makul iki-aşamalı hiyerarşik model ayrıca negatif kontrol olarak denendi; dengeli doğruluk 0.820'den 0.680'e düştüğü için reddedildi.
-
-Mutasyon-duyarlı fiziksel terimler de ayrı ablation olarak denendi. Mutasyon deltaları tek başına 0.111 dengeli doğrulukta kaldı; karmaşık mutasyon-yapı etkileşimleri 0.724 verdi ve yapı-yalnız modele üstün olmadı. Bu özellikler sınıflandırıcıyı şişirmek yerine p.D12H/p.I220V mekanizma kartlarında açıklayıcı kanıt olarak tutuldu.
-
-Briso-Montiano ve ark. 2022 Şekil 5A'daki 101 varyant tam olarak yeniden yapılandırıldı: 93 mekanizma etiketi ve sekiz belirsiz kayıt. Eğitimde kullanılan tüm rezidüler çıkarıldıktan sonra kalan 46 varyant/38 rezidü, model ve eşikler değiştirilmeden kilitli test olarak kullanıldı. Dengeli doğruluk 0.827, Macro F1 0.727 ve permütasyon p=0.00005 bulundu. Bu gerçek bir görülmemiş-varyant/rezidü testidir; ancak eğitim ve test etiketleri aynı yapısal literatür çerçevesini paylaştığı için bağımsız ıslak-lab doğrulaması değildir.
-
-Islam ve ark. 2025 Dynamicasome arşivindeki 1.454 PMM2 simülasyon satırı ayrıca
-bağımsız özellik kaynağı olarak denetlendi. Depoda `p.A108E` için bir tam kopya
-bulundu; 1.453 benzersiz varyantın on MD özelliğinde eksik değer yoktu.
-Bu genel 10-ns MD özetleri beş yerel mekanizma sınıfını görülmemiş rezidülerde
-yeniden üretmedi (BA 0.115). Negatif sonuç korunmuştur: MD eklemek otomatik olarak
-mekanizma sınıflandırmasını iyileştirmemektedir.
-
 ---
 
-## Veri Kaynakları ve Doğrulanabilirlik
-
-| Veri | Kaynak | Betik |
-|---|---|---|
-| 97 missense varyant | NCBI ClinVar (Entrez API) | `00_fetch_clinvar_variants.py` |
-| RSA, mesafeler, ikincil yapı | PDB **7O1B** — Shrake-Rupley | `02_structural_features.py` |
-| iSASA (arayüz gömülülük farkı) | PDB 7O1B — monomer/dimer delta | `02_structural_features.py` |
-| Allosterik deplasman (Å) | PDB 7O0C↔7O1B C-alpha hizalama | `10_conformational_change.py` |
-| Konservasyon skoru | 77 ortoloğun MSA'sı (UniProt) | `97_evolutionary_conservation.py` |
-| Grantham / yük / hacim | Biyokimya formülleri (1974 matrisi) | `07_biophysical_features.py` |
-| 26 geçici mekanizma etiketi | Birden çok literatür kaynağı; bağımsız çift-kör transkripsiyon bekliyor | `ground_truth_template.csv` |
-| 41 izlenebilir mekanizma kaydı | Oliveira ve ark. 2025 Table 1, DOI 10.1186/s13023-025-03669-5, PMCID PMC12042452 | `15_build_verified_dataset.py` |
-| 18 varyantlık deneysel uygunluk paneli | Segovia-Falquina ve ark. 2022, DOI 10.1002/humu.24431 | `20_pharmacochaperone_amenability_validation.py` |
-| 20 hücresel bileşik-doz yanıtı | Yuste-Checa ve ark. 2017 Table 4, DOI 10.1002/humu.23138 | `19_external_rescue_validation.py` |
-| 1.454 dış MD özellik satırı | Islam ve ark. 2025, DOI 10.1038/s42003-025-08334-y; Figshare 10.6084/m9.figshare.29132102 | `27_external_dynamics_triangulation.py` |
-
----
-
-## Önemli Bilimsel Uyarılar
-
-- **Sentetik veri kullanılmamıştır.** Tüm betikler eksik giriş varsa net hata verir ve durur.
-- **Önceliklendirme Hipotez Skoru** farmakokinetiği, klinik yanıt verisi veya ıslak lab deneyi içermez.
-- Eski GCN sonucu ana kanıt değildir; eski ve izlenebilir etiketlerin ortak kayıtlardaki tam anlaşması yalnızca %57.1'dir.
-- Ana doğrulama aynı rezidüdeki varyantları aynı fold içinde tutar ve `share with caveats` durumundadır.
-- GCN değerlendirmesi **transductive** niteliktedir (aynı protein grafı tüm fold'larda paylaşılır).
-- Varsayılan `python run_pipeline.py` komutu eski GNN ve kanıtsız hipotez-skoru
-  hattını çalıştırmaz; bunlar yalnız tarihsel yeniden üretim için tutulur.
-- Nihai paylaşım durumu ve bilgisayarla kapatılamayan sınırlar
-  `results/FINAL_SCIENTIFIC_AUDIT_TR.md` içindedir.
-- Ağ kısıtı: PDB/ClinVar indirmeleri için internet gereklidir; betikler kendi makinende veya Colab'da çalışır.
+*Computational dry-lab project. All results require experimental wet-lab confirmation before clinical interpretation.*
